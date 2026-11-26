@@ -10,11 +10,13 @@ def track_26n (picture):   #прогоняет кадр через нейрос�
         picture,  #входной параметр
         conf=0.5,  #порог уверенности
         classes=[0, 2, 16],  #классы: 0-человек, 2-автомобиль, 16-собака
-        max_det=30,  #макс число объектов в кадре
+        max_det=100,  #макс число объектов в кадре
         quantize=16,  #точность результата (16 бит на число)
         vid_stride=1,  #обрабатывает 1 из n кадров
         verbose=False,  #логировать результаты распознавания
-        agnostic_nms=False
+        #nms_thresh=0.4  #порог перекрытия рамок
+        persist=True,
+        nms=False  #режим работы без nms (быстрее)
     )
     return results
 
@@ -47,7 +49,7 @@ try:
         #     ind = ind_general(boxes, id_tracked)
         #     cv2.circle(frame_marked, center=(frame_center(boxes)[0], frame_center(boxes)[1]), radius=5, color=(0, 0, 255), thickness=-1)
 
-
+        # ! проверять, что массив индексов трекера не пустой
 
 
         cv2.imshow("camera 1", frame_marked)   #вывод кадра
